@@ -11,6 +11,7 @@
   /* ---- transition styles (injected once, no per-page CSS edits) ---- */
   (function injectCSS(){
     var css = '' +
+      '.brand .mark-logo{height:40px;width:auto;display:block;flex-shrink:0;}' +
       '#page.page-swap{transition:opacity .26s var(--ease), transform .26s var(--ease);will-change:opacity, transform;}' +
       '#page.page-swap.leaving{opacity:0 !important;transform:translateY(10px);}' +
       'body.is-navigating{cursor:progress;}' +
