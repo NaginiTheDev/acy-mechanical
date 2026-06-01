@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Contact us — ACY Mechanical</title>
+<style>
+/* v2 ============================================================
+   ACY Mechanical — shared styles
+   Rooted in the Base design system's discipline:
+   warm-grey neutrals, 4px spacing rhythm, concentric radii,
+   restrained elevation. Brand layer: ACY red + classic
+   Franklin-gothic type (Libre Franklin), light theme.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap');
+
+:root {
+  /* --- Brand: ACY red (tweakable to match their exact red) --- */
+  --red:        #cf1722;
+  --red-700:    #a8121b;
+  --red-50:     #fbeced;
+
+  /* --- Warm-grey neutral scale (Base) --- */
+  --base-0:   #ffffff;
+  --base-25:  #fafaf9;
+  --base-50:  #f6f5f3;
+  --base-100: #eeece9;
+  --base-150: #e4e1dc;
+  --base-200: #d8d4cd;
+  --base-300: #bdb8af;
+  --base-400: #9a958c;
+  --base-500: #78736a;
+  --base-600: #5b5750;
+  --base-700: #423f39;
+  --base-800: #2b2925;
+  --base-900: #1a1916;
+  --base-950: #100f0d;
+
+  --fg-1: var(--base-900);
+  --fg-2: var(--base-700);
+  --fg-3: var(--base-500);
+  --fg-4: var(--base-400);
+
+  --surface:        var(--base-0);
+  --surface-canvas: var(--base-25);
+  --surface-sunken: var(--base-50);
+
+  --border-subtle:  color-mix(in oklab, var(--base-300) 45%, transparent);
+  --border-default: var(--base-200);
+  --border-strong:  var(--base-300);
+
+  /* --- Type --- */
+  --font: "Libre Franklin", "Helvetica Neue", Arial, sans-serif;
+
+  /* --- Spacing (4px rhythm) --- */
+  --s1: 4px;  --s2: 8px;  --s3: 12px; --s4: 16px; --s5: 20px;
+  --s6: 24px; --s7: 32px; --s8: 40px; --s9: 56px; --s10: 72px;
+  --s11: 96px; --s12: 128px;
+
+  /* --- Radii --- */
+  --r-sm: 3px; --r-md: 6px; --r-lg: 10px; --r-xl: 16px; --r-pill: 999px;
+
+  /* --- Elevation --- */
+  --shadow-1: 0 1px 2px rgba(16,15,13,.05), 0 1px 1px rgba(16,15,13,.04);
+  --shadow-2: 0 6px 24px -8px rgba(16,15,13,.18), 0 2px 6px rgba(16,15,13,.06);
+
+  --nav-h: 76px;
+  --maxw: 1200px;
+
+  --ease: cubic-bezier(.2,.7,.2,1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font);
+  color: var(--fg-1);
+  background: var(--surface);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection { background: var(--red); color: #fff; }
+
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+
+.wrap { width: 100%; max-width: var(--maxw); margin-inline: auto; padding-inline: var(--s6); }
+
+/* ---------- Type scale ---------- */
+.eyebrow {
+  font-size: 12px; font-weight: 600; letter-spacing: .16em;
+  text-transform: uppercase; color: var(--red);
+  display: inline-flex; align-items: center; gap: var(--s3); white-space: nowrap;
+}
+.eyebrow::before {
+  content: ""; width: 28px; height: 2px; background: var(--red);
+  display: inline-block;
+}
+.eyebrow.center::after {
+  content: ""; width: 28px; height: 2px; background: var(--red);
+  display: inline-block;
+}
+
+h1, h2, h3 { font-weight: 700; line-height: 1.04; letter-spacing: -0.02em; }
+.display { font-size: clamp(40px, 6.5vw, 84px); font-weight: 800; letter-spacing: -0.035em; line-height: .98; }
+h1 { font-size: clamp(34px, 4.6vw, 58px); }
+h2 { font-size: clamp(28px, 3.4vw, 44px); }
+h3 { font-size: clamp(20px, 2vw, 26px); letter-spacing: -0.015em; }
+.lead { font-size: clamp(18px, 1.6vw, 22px); color: var(--fg-2); font-weight: 400; line-height: 1.5; }
+.muted { color: var(--fg-3); }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; gap: var(--s3);
+  font-family: inherit; font-size: 15px; font-weight: 600;
+  padding: 13px 22px; border-radius: var(--r-md);
+  border: 1px solid transparent; cursor: pointer;
+  transition: transform .12s var(--ease), background .16s var(--ease), color .16s var(--ease), border-color .16s var(--ease);
+  letter-spacing: -0.01em; white-space: nowrap;
+}
+.btn .ar { transition: transform .2s var(--ease); }
+.btn:hover .ar { transform: translateX(4px); }
+.btn-primary { background: var(--red); color: #fff; }
+.btn-primary:hover { background: var(--red-700); }
+.btn-primary:active { transform: translateY(1px); }
+.btn-ghost { background: transparent; color: var(--fg-1); border-color: var(--border-strong); }
+.btn-ghost:hover { background: var(--base-50); border-color: var(--base-400); }
+.btn-dark { background: var(--base-900); color: #fff; }
+.btn-dark:hover { background: var(--base-800); }
+
+/* ---------- Nav ---------- */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; height: var(--nav-h); z-index: 100;
+  display: flex; align-items: center;
+  background: color-mix(in oklab, var(--surface) 82%, transparent);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid transparent;
+  transition: border-color .3s var(--ease), background .3s var(--ease);
+}
+.nav.scrolled { border-bottom-color: var(--border-default); }
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: var(--s6); }
+
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand .mark {
+  width: 38px; height: 38px; border-radius: var(--r-md);
+  background: var(--base-900); color: #fff;
+  display: grid; place-items: center; flex-shrink: 0;
+  position: relative; overflow: hidden;
+}
+.brand .mark span { font-weight: 800; font-size: 17px; letter-spacing: -0.04em; z-index: 1; }
+.brand .mark::after {
+  content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 4px; background: var(--red);
+}
+.brand .bt { line-height: 1.05; }
+.brand .bt b { font-weight: 800; font-size: 16px; letter-spacing: -0.02em; display: block; }
+.brand .bt small { font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--fg-3); font-weight: 600; }
+
+.nav-links { display: flex; align-items: center; gap: 2px; }
+.nav-links a {
+  font-size: 14.5px; font-weight: 500; color: var(--fg-2);
+  padding: 9px 14px; border-radius: var(--r-md); position: relative;
+  transition: color .16s var(--ease), background .16s var(--ease);
+}
+.nav-links a:hover { color: var(--fg-1); background: var(--base-50); }
+.nav-links a.active { color: var(--fg-1); }
+.nav-links a.active::after {
+  content: ""; position: absolute; left: 14px; right: 14px; bottom: 3px; height: 2px;
+  background: var(--red); border-radius: 2px;
+}
+.nav-right { display: flex; align-items: center; gap: var(--s4); }
+.nav-phone { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14.5px; color: var(--fg-1); }
+.nav-phone svg { color: var(--red); }
+
+.burger { display: none; width: 42px; height: 42px; border: 1px solid var(--border-default); border-radius: var(--r-md); background: var(--surface); cursor: pointer; align-items: center; justify-content: center; }
+.burger span { position: relative; width: 18px; height: 2px; background: var(--fg-1); display: block; transition: .2s var(--ease); }
+.burger span::before, .burger span::after { content: ""; position: absolute; left: 0; width: 18px; height: 2px; background: var(--fg-1); transition: .2s var(--ease); }
+.burger span::before { top: -6px; } .burger span::after { top: 6px; }
+
+/* mobile menu */
+.mobile-menu {
+  position: fixed; inset: 0; z-index: 99; background: var(--surface);
+  display: flex; flex-direction: column; padding: calc(var(--nav-h) + 20px) var(--s6) var(--s6);
+  opacity: 0; pointer-events: none; transform: translateY(-8px); transition: .26s var(--ease);
+}
+.mobile-menu.open { opacity: 1; pointer-events: auto; transform: none; }
+.mobile-menu a { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; padding: 14px 0; border-bottom: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center; }
+.mobile-menu a .ar { color: var(--red); }
+
+/* ---------- Footer ---------- */
+.footer { background: var(--base-950); color: var(--base-200); padding: var(--s11) 0 var(--s7); margin-top: var(--s12); }
+.footer .grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: var(--s8); }
+.footer h4 { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--base-400); font-weight: 600; margin-bottom: var(--s5); }
+.footer a { color: var(--base-200); transition: color .15s; }
+.footer a:hover { color: #fff; }
+.footer .fbrand b { font-size: 22px; font-weight: 800; color: #fff; letter-spacing: -0.02em; }
+.footer .flist { display: flex; flex-direction: column; gap: 10px; font-size: 15px; }
+.footer .addr { font-size: 15px; color: var(--base-300); line-height: 1.7; }
+.footer .bottom { display: flex; justify-content: space-between; align-items: center; gap: var(--s4); flex-wrap: wrap; margin-top: var(--s10); padding-top: var(--s6); border-top: 1px solid rgba(255,255,255,.08); font-size: 13px; color: var(--base-400); }
+.footer .hours { color: var(--base-300); font-size: 14px; line-height: 1.7; }
+
+/* ---------- Sections ---------- */
+.section { padding: var(--s12) 0; }
+.section.tight { padding: var(--s10) 0; }
+
+/* ---------- Reveal animation ---------- */
+[data-reveal] { opacity: 0; transform: translateY(22px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+[data-reveal].in { opacity: 1; transform: none; }
+[data-reveal][data-delay="1"] { transition-delay: .08s; }
+[data-reveal][data-delay="2"] { transition-delay: .16s; }
+[data-reveal][data-delay="3"] { transition-delay: .24s; }
+[data-reveal][data-delay="4"] { transition-delay: .32s; }
+[data-reveal][data-delay="5"] { transition-delay: .40s; }
+
+/* ---------- Page transition curtain ---------- */
+.page-fade { animation: pageIn .55s var(--ease) both; }
+@keyframes pageIn { from { opacity: 0; } to { opacity: 1; } }
+.leaving { opacity: 0 !important; transition: opacity .28s var(--ease); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+  [data-reveal] { opacity: 1; transform: none; }
+}
+
+/* ---------- Generic card ---------- */
+.card { background: var(--surface); border: 1px solid var(--border-default); border-radius: var(--r-xl); padding: var(--s7); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 940px) {
+  .nav-links, .nav-phone { display: none; }
+  .burger { display: flex; }
+  .footer .grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  :root { --s12: 80px; --s11: 64px; }
+  .footer .grid { grid-template-columns: 1fr; gap: var(--s7); }
+}
+
+</style>
+<style>
+  .page-hero { padding-top: calc(var(--nav-h) + var(--s10)); padding-bottom: var(--s7); }
+  .crumbs { font-size: 13px; color: var(--fg-3); margin-bottom: var(--s6); display: flex; gap: 8px; align-items: center; }
+  .crumbs a:hover { color: var(--red); } .crumbs .sep { color: var(--base-300); }
+  .page-hero h1 { max-width: 16ch; } .page-hero .lead { max-width: 48ch; margin-top: var(--s5); }
+
+  .contact-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: var(--s9); align-items: start; }
+
+  .info-card { display: flex; gap: var(--s5); padding: var(--s6) 0; border-bottom: 1px solid var(--border-subtle); }
+  .info-card:first-child { padding-top: 0; }
+  .info-card .ic { width: 48px; height: 48px; border-radius: var(--r-md); background: var(--base-900); color: #fff; display: grid; place-items: center; flex-shrink: 0; }
+  .info-card h4 { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--fg-3); font-weight: 600; margin-bottom: 6px; }
+  .info-card b { font-size: 18px; font-weight: 600; letter-spacing: -0.01em; display: block; }
+  .info-card a:hover { color: var(--red); }
+  .info-card p { color: var(--fg-2); font-size: 15.5px; line-height: 1.6; }
+
+  /* form card */
+  .form-card { background: var(--surface); border: 1px solid var(--border-default); border-radius: var(--r-xl); padding: var(--s8); box-shadow: var(--shadow-1); }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4); }
+  .field { margin-bottom: var(--s5); }
+  .field label { display: block; font-size: 13.5px; font-weight: 600; color: var(--fg-2); margin-bottom: 7px; }
+  .field input, .field select, .field textarea {
+    width: 100%; font-family: inherit; font-size: 15px; color: var(--fg-1);
+    padding: 12px 14px; border: 1px solid var(--border-strong); border-radius: var(--r-md);
+    background: var(--surface); transition: border-color .15s var(--ease), box-shadow .15s var(--ease);
+  }
+  .field textarea { resize: vertical; min-height: 120px; }
+  .field input:focus, .field select:focus, .field textarea:focus {
+    outline: none; border-color: var(--red); box-shadow: 0 0 0 3px color-mix(in oklab, var(--red) 18%, transparent);
+  }
+  .field input::placeholder, .field textarea::placeholder { color: var(--base-400); }
+  .form-card .btn { width: 100%; justify-content: center; margin-top: var(--s2); }
+  .form-note { font-size: 13px; color: var(--fg-3); margin-top: var(--s4); text-align: center; }
+  .sent { display: none; text-align: center; padding: var(--s8) var(--s4); }
+  .sent.show { display: block; animation: pageIn .4s var(--ease) both; }
+  .sent .check { width: 64px; height: 64px; border-radius: 50%; background: var(--red); color: #fff; display: grid; place-items: center; margin: 0 auto var(--s5); }
+  .sent h3 { margin-bottom: var(--s3); }
+  .sent p { color: var(--fg-3); }
+
+  /* map strip — live, interactive map of the actual business location */
+  .map { margin-top: var(--s10); border-radius: var(--r-xl); overflow: hidden; border: 1px solid var(--border-default); position: relative; aspect-ratio: 16/6; background: var(--surface-canvas); box-shadow: var(--shadow-1); }
+  .map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+  .map-cta {
+    position: absolute; left: var(--s5); bottom: var(--s5); z-index: 2;
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--base-900); color: #fff; font-size: 14px; font-weight: 600;
+    padding: 11px 18px; border-radius: var(--r-md); box-shadow: var(--shadow-2);
+    transition: transform .12s var(--ease), background .16s var(--ease);
+  }
+  .map-cta:hover { background: var(--red); transform: translateY(-1px); }
+  .map-cta .ar { transition: transform .2s var(--ease); }
+  .map-cta:hover .ar { transform: translateX(3px); }
+
+  @media (max-width: 940px) { .contact-grid { grid-template-columns: 1fr; gap: var(--s8); } }
+  @media (max-width: 560px) { .form-row { grid-template-columns: 1fr; } .map { aspect-ratio: 4/3; } .map-cta { left: 50%; transform: translateX(-50%); } .map-cta:hover { transform: translateX(-50%) translateY(-1px); } }
+</style>
+</head>
+<body>
+
+<header class="nav" data-screen-label="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="mark"><span>A</span></span><span class="bt"><b>ACY Mechanical</b><small>Since 1973 · Winona, MS</small></span></a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="services.html">Services</a>
+      <a href="jobs.html">Jobs</a>
+      <a href="contact.html" class="active">Contact</a>
+    </nav>
+    <div class="nav-right">
+      <a class="nav-phone" href="tel:+16622834324"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>662-283-4324</a>
+      <a class="btn btn-primary" href="contact.html">Request service</a>
+    </div>
+    <button class="burger" aria-label="Menu"><span></span></button>
+  </div>
+</header>
+
+<div class="mobile-menu">
+  <a href="index.html">Home <span class="ar">→</span></a>
+  <a href="about.html">About <span class="ar">→</span></a>
+  <a href="services.html">Services <span class="ar">→</span></a>
+  <a href="jobs.html">Jobs <span class="ar">→</span></a>
+  <a href="contact.html">Contact <span class="ar">→</span></a>
+</div>
+
+<section class="page-hero" data-screen-label="contact-hero">
+  <div class="wrap">
+    <div class="crumbs" data-reveal><a href="index.html">Home</a><span class="sep">/</span><span>Contact</span></div>
+    <span class="eyebrow" data-reveal>Get in touch</span>
+    <h1 data-reveal data-delay="1">Let's talk about your project.</h1>
+    <p class="lead" data-reveal data-delay="2">Service request, quote, or career question — reach the ACY team directly. We're glad to help.</p>
+  </div>
+</section>
+
+<section class="section tight" data-screen-label="contact-main">
+  <div class="wrap contact-grid">
+    <div data-reveal>
+      <div class="info-card">
+        <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+        <div><h4>Phone</h4><b><a href="tel:+16622834324">662-283-4324</a></b></div>
+      </div>
+      <div class="info-card">
+        <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+        <div><h4>Address</h4><p>PO Box 724<br />204 Industrial Park Rd<br />Winona, MS 38967</p></div>
+      </div>
+      <div class="info-card">
+        <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>
+        <div><h4>Business hours</h4><p>Monday – Thursday&nbsp;&nbsp;7:30am – 5:00pm<br />Friday&nbsp;&nbsp;7:30am – 12:00pm</p></div>
+      </div>
+      <div class="info-card" style="border-bottom:none;">
+        <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.4 8.5 8 11 4.6-2.5 8-6 8-11V5l-8-3z"/></svg></span>
+        <div><h4>Service area</h4><p>Mississippi · Tennessee · Louisiana<br />Alabama · Arkansas</p></div>
+      </div>
+    </div>
+
+    <div class="form-card" data-reveal data-delay="1">
+      <form id="contactForm" novalidate>
+        <div class="form-row">
+          <div class="field"><label for="fn">First name</label><input id="fn" name="fn" type="text" placeholder="Jane" required /></div>
+          <div class="field"><label for="ln">Last name</label><input id="ln" name="ln" type="text" placeholder="Doe" required /></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label for="em">Email</label><input id="em" name="em" type="email" placeholder="jane@company.com" required /></div>
+          <div class="field"><label for="ph">Phone</label><input id="ph" name="ph" type="tel" placeholder="(662) 000-0000" /></div>
+        </div>
+        <div class="field">
+          <label for="topic">How can we help?</label>
+          <select id="topic" name="topic">
+            <option>Request a service or quote</option>
+            <option>HVAC project</option>
+            <option>Plumbing project</option>
+            <option>Mechanical contracting</option>
+            <option>Careers / jobs</option>
+            <option>Something else</option>
+          </select>
+        </div>
+        <div class="field"><label for="msg">Message</label><textarea id="msg" name="msg" placeholder="Tell us about your project or question…" required></textarea></div>
+        <button class="btn btn-primary" type="submit">Send message <span class="ar">→</span></button>
+        <p class="form-note">We typically reply within one business day.</p>
+      </form>
+      <div class="sent" id="sent">
+        <span class="check"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+        <h3>Message sent.</h3>
+        <p>Thanks for reaching out — we'll be in touch soon.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap" style="padding-inline:var(--s6);">
+    <div class="map" data-reveal>
+      <iframe
+        title="Map showing ACY Mechanical at 204 Industrial Park Rd, Winona, MS 38967"
+        src="https://www.google.com/maps?q=ACY%20Mechanical%2C%20204%20Industrial%20Park%20Rd%2C%20Winona%2C%20MS%2038967&z=15&output=embed"
+        loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      <a class="map-cta" href="https://www.google.com/maps/dir/?api=1&destination=204+Industrial+Park+Rd%2C+Winona%2C+MS+38967" target="_blank" rel="noopener">Get directions <span class="ar">→</span></a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer" data-screen-label="footer">
+  <div class="wrap">
+    <div class="grid">
+      <div class="fbrand"><b>ACY Mechanical, LLC</b><p class="addr" style="margin-top:14px;">Commercial heating, air conditioning,<br />and plumbing contractor since 1973.</p><p class="addr" style="margin-top:14px;">PO Box 724<br />204 Industrial Park Rd<br />Winona, MS 38967</p></div>
+      <div><h4>Navigate</h4><div class="flist"><a href="index.html">Home</a><a href="about.html">About us</a><a href="services.html">Services</a><a href="jobs.html">Jobs</a><a href="contact.html">Contact us</a></div></div>
+      <div><h4>Hours & contact</h4><p class="hours">Mon–Thu&nbsp;&nbsp;7:30am – 5:00pm<br />Friday&nbsp;&nbsp;7:30am – 12:00pm</p><p class="hours" style="margin-top:14px;"><a href="tel:+16622834324" style="color:#fff;font-weight:600;">662-283-4324</a></p></div>
+    </div>
+    <div class="bottom"><span>© 2024 ACY Mechanical, LLC. All rights reserved.</span><span>Licensed in MS · TN · LA · AL · AR</span></div>
+  </div>
+</footer>
+
+<script>
+/* ACY Mechanical — shared behaviors: nav, reveal, page transitions, mobile menu */
+(function () {
+  // Mark body for fade-in
+  document.documentElement.classList.add('js');
+
+  function ready(fn){ if(document.readyState!=='loading') fn(); else document.addEventListener('DOMContentLoaded', fn); }
+
+  ready(function () {
+    document.body.classList.add('page-fade');
+
+    // --- Nav scroll state ---
+    var nav = document.querySelector('.nav');
+    function onScroll(){ if(nav){ nav.classList.toggle('scrolled', window.scrollY > 8); } }
+    onScroll(); window.addEventListener('scroll', onScroll, { passive:true });
+
+    // --- Mobile menu ---
+    var burger = document.querySelector('.burger');
+    var menu = document.querySelector('.mobile-menu');
+    if (burger && menu) {
+      burger.addEventListener('click', function(){
+        menu.classList.toggle('open');
+        document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
+      });
+      menu.querySelectorAll('a').forEach(function(a){
+        a.addEventListener('click', function(){ menu.classList.remove('open'); document.body.style.overflow=''; });
+      });
+    }
+
+    // --- Reveal on scroll ---
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('[data-reveal]').forEach(function(el){ io.observe(el); });
+
+    // --- Animated page transitions (intra-site links) ---
+    document.querySelectorAll('a[href]').forEach(function(a){
+      var href = a.getAttribute('href');
+      if (!href || href.startsWith('#') || href.startsWith('tel:') || href.startsWith('mailto:') || a.target === '_blank') return;
+      if (/^https?:\/\//.test(href)) return; // external
+      a.addEventListener('click', function(ev){
+        ev.preventDefault();
+        document.body.classList.add('leaving');
+        setTimeout(function(){ window.location.href = href; }, 270);
+      });
+    });
+  });
+})();
+
+</script>
+<script>
+  (function(){
+    var f = document.getElementById('contactForm');
+    if(!f) return;
+    f.addEventListener('submit', function(e){
+      e.preventDefault();
+      var ok = true;
+      f.querySelectorAll('[required]').forEach(function(el){
+        if(!el.value.trim()){ ok = false; el.style.borderColor = 'var(--red)'; }
+      });
+      if(!ok) return;
+      f.style.display = 'none';
+      document.getElementById('sent').classList.add('show');
+    });
+    f.querySelectorAll('[required]').forEach(function(el){
+      el.addEventListener('input', function(){ el.style.borderColor = ''; });
+    });
+  })();
+</script>
+</body>
+</html>
