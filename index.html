@@ -281,9 +281,11 @@ h3 { font-size: clamp(20px, 2vw, 26px); letter-spacing: -0.015em; }
   @keyframes marq { to { transform: translateX(-50%); } }
 
   /* section header */
-  .shead { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--s6); margin-bottom: var(--s8); flex-wrap: wrap; }
-  .shead .t { max-width: 30ch; }
+  .shead { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--s7) var(--s9); margin-bottom: var(--s8); flex-wrap: wrap; }
+  .shead .t { flex: 1 1 460px; max-width: 56ch; }
   .shead h2 { margin-top: var(--s4); }
+  .shead .t .lead { margin-top: var(--s5); max-width: 46ch; }
+  .shead .btn { flex: 0 0 auto; }
 
   /* services grid */
   .svc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s5); }
@@ -412,6 +414,7 @@ h3 { font-size: clamp(20px, 2vw, 26px); letter-spacing: -0.015em; }
       <div class="t" data-reveal>
         <span class="eyebrow">What we do</span>
         <h2>Three disciplines,<br />one accountable team.</h2>
+        <p class="lead">HVAC, plumbing, and mechanical contracting — designed, installed, and serviced in-house, so one team owns your project from first drawing to final sign-off.</p>
       </div>
       <a class="btn btn-ghost" href="services.html" data-reveal data-delay="1">All services <span class="ar">→</span></a>
     </div>
